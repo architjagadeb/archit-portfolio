@@ -34,15 +34,15 @@ function KaggleIcon({ size = 14, className = '' }: { size?: number; className?: 
 const PROJECTS: Project[] = [
   {
     number: '01 / 2026 · Machine Learning & Data',
-    title: 'Premier League Scouting Dashboard',
-    tag: 'Cosine similarity player recommendation model & analytics pipeline',
+    title: 'PL Player Scouting Dashboard',
+    tag: 'Per-position player similarity model & scouting dashboard',
     description:
-      'End-to-end data pipeline merging hand-collected FBref 2025–26 Premier League data (20 club workbooks, 693 players) into a normalized SQLite database with per-90 metrics, featuring a per-position cosine similarity recommendation engine and interactive React drawer.',
-    stack: ['Python', 'Pandas', 'Scikit-learn', 'SQLite', 'TypeScript', 'React'],
+      'Hand-collected FBref 2025-26 Premier League data (20 club workbooks, 693 players) cleaned into a SQLite database with per-90 stats, powering a per-position cosine similarity model and a React + TypeScript + Tailwind frontend. Scout and fan modes in progress.',
+    stack: ['Python', 'Scikit-learn', 'SQLite', 'React', 'TypeScript', 'Tailwind'],
     coverImage: '/projects/pl-scouting-neymar.jpg',
     coverAlt: 'Neymar holding a football',
     coverPosition: 'object-center',
-    repoUrl: 'https://github.com/architjagadeb',
+    repoUrl: 'https://github.com/architjagadeb/PL-Dashboard',
     kaggleUrl: 'https://www.kaggle.com/datasets/architjagadeb/premier-league-2025-26-player-statistics',
   },
   {
