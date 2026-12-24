@@ -17,6 +17,11 @@
   --edge: #F0F3F6;
   --band: #1B1E26;
   --band-soft: #121419;
+  --day-0: #22262E;
+  --day-1: #0E4429;
+  --day-2: #006D32;
+  --day-3: #26A641;
+  --day-4: #39D353;
   --rule: rgba(255, 255, 255, 0.16);
   --hero-grid: rgba(255, 255, 255, 0.09);
   --hero-glow: rgba(255, 255, 255, 0.05);
@@ -38,6 +43,11 @@ html[data-theme="light"] {
   --edge: #161616;
   --band: #E3E1DB;
   --band-soft: #F3F3F3;
+  --day-0: #EBEDF0;
+  --day-1: #9BE9A8;
+  --day-2: #40C463;
+  --day-3: #30A14E;
+  --day-4: #216E39;
   --rule: rgba(22, 22, 22, 0.22);
   --hero-grid: rgba(22, 22, 22, 0.13);
   --hero-glow: rgba(255, 255, 255, 0.85);
@@ -140,6 +150,107 @@ button.hard-edge:active {
 a.shot-frame:hover {
   transform: translate(-3px, -3px);
   box-shadow: 8px 8px 0 0 var(--edge);
+}
+
+/* GitHub contributions. Squares grow to fill the card, but never below 10px. */
+.contrib-body {
+  container-type: inline-size;
+}
+
+.contrib-body > * {
+  --step: max(13px, calc((100cqw - 38px) / (var(--weeks) - 3 / 13)));
+  --cell: calc(var(--step) * 10 / 13);
+}
+
+.contrib-cal {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 6px;
+}
+
+.contrib-days {
+  display: grid;
+  grid-template-rows: repeat(7, var(--cell));
+  row-gap: calc(var(--step) - var(--cell));
+  padding-top: 22px;
+  line-height: var(--cell);
+}
+
+.contrib-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.contrib-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.contrib-months {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), var(--step));
+  height: 22px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.contrib-months > span {
+  grid-row: 1;
+  width: 0;
+}
+
+.contrib-grid {
+  display: block;
+  width: calc(var(--step) * (var(--weeks) - 3 / 13));
+  height: calc(var(--step) * (7 - 3 / 13));
+}
+
+.contrib-grid rect {
+  stroke: var(--border);
+  stroke-width: 0.6;
+}
+
+.contrib-grid rect:hover {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.contrib-key {
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: calc(var(--cell) / 5);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.contrib [data-level="0"] { fill: var(--day-0); background: var(--day-0); }
+.contrib [data-level="1"] { fill: var(--day-1); background: var(--day-1); }
+.contrib [data-level="2"] { fill: var(--day-2); background: var(--day-2); }
+.contrib [data-level="3"] { fill: var(--day-3); background: var(--day-3); }
+.contrib [data-level="4"] { fill: var(--day-4); background: var(--day-4); }
+
+.contrib-tip {
+  position: absolute;
+  z-index: 2;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--canvas-base);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(calc(-1 * var(--shift)), calc(-100% - 8px));
+}
+
+.contrib-tip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: var(--shift);
+  border: 5px solid transparent;
+  border-top-color: var(--ink);
+  transform: translateX(-50%);
 }
 
 /* Custom Cursor Desktop Styles — Scoped strictly to landing/hero section */

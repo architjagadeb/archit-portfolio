@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { GET as getContributions } from './api/contributions'
 import { PROJECTS } from './src/data/projects'
 
 const SITE_URL = 'https://architjagadeb.vercel.app'
@@ -46,6 +47,22 @@ function projectPages(): Plugin {
   }
 }
 
+/** Vercel runs the files in /api on the live site. This does the same for the local preview. */
+function localApi(): Plugin {
+  return {
+    name: 'local-api',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/api/contributions', async (_req, res) => {
+        const response = await getContributions()
+        res.statusCode = response.status
+        res.setHeader('Content-Type', 'application/json')
+        res.end(await response.text())
+      })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), projectPages()],
+  plugins: [react(), projectPages(), localApi()],
 })
