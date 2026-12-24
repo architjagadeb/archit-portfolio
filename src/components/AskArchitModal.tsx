@@ -60,12 +60,12 @@ export default function AskArchitModal({ isOpen, onClose }: AskArchitModalProps)
   // Lock body scroll when drawer is open
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden'
+      document.documentElement.style.overflow = 'hidden'
     } else {
-      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
     }
     return () => {
-      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
     }
   }, [isOpen])
 
@@ -186,7 +186,7 @@ export default function AskArchitModal({ isOpen, onClose }: AskArchitModalProps)
             </div>
 
             {/* Messages Body */}
-            <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-4">
+            <div data-lenis-prevent className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-4">
               {/* Welcome Card */}
               <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10 shadow-inner">
                 <div className="flex items-center gap-2 mb-2 text-[#D7E2EA] text-sm font-semibold uppercase tracking-wider">

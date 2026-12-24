@@ -10,6 +10,7 @@ import ContactSection from './components/ContactSection'
 import AskArchitModal from './components/AskArchitModal'
 import FloatingChatButton from './components/FloatingChatButton'
 import CustomCursor from './components/CustomCursor'
+import { useSmoothScroll } from './hooks/useSmoothScroll'
 
 type ThemeMode = 'dark' | 'light'
 
@@ -27,6 +28,7 @@ function App() {
 
   const [isChatOpen, setIsChatOpen] = useState(false)
   const [isHeroInView, setIsHeroInView] = useState(true)
+  useSmoothScroll(isChatOpen)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -49,7 +51,7 @@ function App() {
   }
 
   return (
-    <div id="top" className="min-h-screen w-full max-w-full overflow-x-hidden bg-canvas text-ink transition-colors duration-200">
+    <div id="top" className="min-h-screen w-full max-w-full overflow-x-clip bg-canvas text-ink transition-colors duration-200">
       {/* Desktop Custom Cursor (Disabled on mobile/touch/reduced-motion) */}
       <CustomCursor />
 

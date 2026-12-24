@@ -46,7 +46,7 @@ html[data-theme="light"] {
   box-sizing: border-box;
 }
 
-html {
+html:not(.lenis) {
   scroll-behavior: smooth;
 }
 
@@ -56,7 +56,8 @@ body {
   padding: 0;
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would make a scroll container and break sticky elements */
+  overflow-x: clip;
   background-color: var(--canvas-base);
   color: var(--ink);
   font-family: 'Space Grotesk', system-ui, sans-serif;
@@ -149,9 +150,10 @@ button.hard-edge:active {
   -webkit-text-fill-color: transparent;
 }
 
-/* Section scroll anchor offset */
-section[id] {
-  scroll-margin-top: 5rem;
+/* Land just under the fixed header */
+section[id],
+footer[id] {
+  scroll-margin-top: 62px;
 }
 
 /* Custom scrollbar */
