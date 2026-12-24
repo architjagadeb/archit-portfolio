@@ -5,17 +5,22 @@ import AboutSection from './components/AboutSection'
 import SkillsSection from './components/SkillsSection'
 import ExperienceSection from './components/ExperienceSection'
 import ProjectsSection from './components/ProjectsSection'
+import ProjectPage from './components/ProjectPage'
 import CredentialsSection from './components/CredentialsSection'
 import ContactSection from './components/ContactSection'
 import AskArchitModal from './components/AskArchitModal'
 import FloatingChatButton from './components/FloatingChatButton'
 import CustomCursor from './components/CustomCursor'
+import { PROJECTS } from './data/projects'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
 type ThemeMode = 'dark' | 'light'
 
 // Renamed when light became the default, so an old automatic 'dark' is not reused.
 const THEME_KEY = 'site-theme'
+
+const slug = window.location.pathname.match(/^\/work\/([^/]+)\/?$/)?.[1]
+const project = PROJECTS.find((p) => p.slug === slug)
 
 function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
@@ -46,8 +51,36 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
+  // The page is still empty when the browser tries to scroll, so finish the job here:
+  // go to the section in a link like /#work, or back to where the visitor left off.
+  useEffect(() => {
+    const key = `scroll:${window.location.pathname}`
+    const savePosition = () => sessionStorage.setItem(key, String(window.scrollY))
+    window.addEventListener('pagehide', savePosition)
+
+    const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+    const id = window.location.hash.slice(1)
+    if (entry && entry.type !== 'navigate') {
+      window.scrollTo({ top: Number(sessionStorage.getItem(key)), behavior: 'instant' })
+    } else if (id) {
+      const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+      jump()
+      document.fonts.ready.then(jump)
+    }
+    return () => window.removeEventListener('pagehide', savePosition)
+  }, [])
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
+
+  if (project) {
+    return (
+      <div id="top" className="min-h-screen w-full max-w-full overflow-x-clip bg-canvas text-ink transition-colors duration-200">
+        <Header theme={theme} onToggleTheme={toggleTheme} isProjectPage />
+        <ProjectPage project={project} />
+      </div>
+    )
   }
 
   return (

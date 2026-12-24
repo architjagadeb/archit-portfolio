@@ -16,6 +16,7 @@
   --pop: #FACC00;
   --edge: #F0F3F6;
   --band: #1B1E26;
+  --band-soft: #121419;
   --rule: rgba(255, 255, 255, 0.16);
   --hero-grid: rgba(255, 255, 255, 0.09);
   --hero-glow: rgba(255, 255, 255, 0.05);
@@ -36,6 +37,7 @@ html[data-theme="light"] {
   --pop: #FACC00;
   --edge: #161616;
   --band: #E3E1DB;
+  --band-soft: #F3F3F3;
   --rule: rgba(22, 22, 22, 0.22);
   --hero-grid: rgba(22, 22, 22, 0.13);
   --hero-glow: rgba(255, 255, 255, 0.85);
@@ -124,6 +126,20 @@ a.hard-edge:active,
 button.hard-edge:active {
   transform: translate(var(--lift, 4px), var(--lift, 4px));
   box-shadow: 0 0 0 0 var(--edge);
+}
+
+/* Framed screenshots. Linked ones lift on hover. */
+.shot-frame {
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 6px 6px 0 0 var(--edge);
+  transition: transform 0.26s ease-out, box-shadow 0.26s ease-out;
+}
+
+a.shot-frame:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 0 var(--edge);
 }
 
 /* Custom Cursor Desktop Styles — Scoped strictly to landing/hero section */
