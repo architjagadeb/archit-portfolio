@@ -1,91 +1,106 @@
-import React from 'react'
-import { Mail, Github, Linkedin, Instagram, FileText, ArrowUp } from 'lucide-react'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { RESUME_URL } from '../data/links'
 
-export default function ContactSection() {
+interface ContactSectionProps {
+  onOpenChat: () => void
+}
+
+const EMAIL = 'architjagadeb2019@gmail.com'
+
+const LINKS = [
+  { label: 'GitHub', icon: '↗', href: 'https://github.com/architjagadeb' },
+  { label: 'LinkedIn', icon: '↗', href: 'https://www.linkedin.com/in/archit-jagadeb-/' },
+  { label: 'Instagram', icon: '↗', href: 'https://www.instagram.com/architjagadeb._/' },
+  { label: 'Résumé', icon: '↓', href: RESUME_URL, download: true },
+  { label: 'Buy me a coffee', icon: '☕', href: 'https://buymeacoffee.com/architjagadeb' },
+]
+
+export default function ContactSection({ onOpenChat }: ContactSectionProps) {
+  const ref = useRef<HTMLElement>(null)
+  const reducedMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
+  const glowY = useTransform(scrollYProgress, [0, 1], ['-10%', '10%'])
+
   return (
-    <footer id="contact" className="pt-20 sm:pt-28 pb-12 bg-surface border-t border-border-theme transition-colors">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Editorial Heading */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <p className="text-xs font-mono uppercase tracking-widest text-accent mb-3">
-            06 / Connect
-          </p>
-          <h2 className="font-heading font-bold text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-ink leading-[0.95] mb-6">
-            Let&apos;s build something.
+    <>
+      <section id="contact" ref={ref} className="relative overflow-hidden bg-[var(--closer)]">
+        <motion.div
+          aria-hidden="true"
+          className="closer-glow"
+          style={{ y: reducedMotion ? 0 : glowY }}
+        />
+
+        <div className="relative max-w-[1240px] mx-auto px-5 sm:px-8 py-16 sm:py-[clamp(5rem,16vh,10rem)]">
+          <h2 className="font-heading font-bold text-[2.75rem] sm:text-[clamp(3.5rem,8vw,6rem)] leading-[0.95] tracking-[-0.04em] text-ink">
+            <span className="block">Let&apos;s build</span>
+            <span className="block">something.</span>
           </h2>
-          <p className="text-base sm:text-xl text-ink-muted leading-relaxed font-normal">
-            Open for AI engineering roles, cognitive neuroscience research collaborations, and ambitious systems. The fastest way to reach me is email.
+          <p className="mt-6 max-w-[48ch] text-base sm:text-lg leading-[1.65] text-ink-muted">
+            Looking for ML, data science and research internships, remote or in Delhi NCR. The
+            fastest way to reach me is email.
           </p>
-        </div>
 
-        {/* Large Direct Email Link */}
-        <div className="mb-14 pb-12 border-b border-border-theme">
           <a
-            href="mailto:architjagadeb2019@gmail.com"
-            className="inline-flex items-center gap-2 sm:gap-3 text-lg sm:text-3xl md:text-4xl font-heading font-bold text-ink hover:text-accent transition-colors underline underline-offset-8 decoration-border-theme hover:decoration-accent break-all sm:break-normal"
+            href={`mailto:${EMAIL}`}
+            className="mt-7 sm:mt-10 inline-block max-w-full break-words border-b-[3px] border-pop pb-1 text-[1.0625rem] sm:text-[clamp(1.125rem,3.2vw,2rem)] font-medium tracking-[-0.02em] text-ink"
           >
-            <Mail size={24} className="text-accent shrink-0" />
-            <span>architjagadeb2019@gmail.com</span>
+            {EMAIL}
           </a>
-        </div>
 
-        {/* Links Grid */}
-        <div className="flex flex-wrap items-center justify-between gap-6 pb-12 border-b border-border-theme text-xs font-mono uppercase tracking-widest text-ink">
-          <div className="flex flex-wrap items-center gap-6 sm:gap-8">
-            <a
-              href="https://github.com/architjagadeb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+          <ul className="mt-7 sm:mt-10 flex flex-wrap gap-2 sm:gap-3">
+            {LINKS.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  {...(link.download
+                    ? { download: true }
+                    : { target: '_blank', rel: 'noopener noreferrer' })}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[46px] px-3.5 sm:px-[18px] rounded-full border-2 border-edge bg-surface text-ink text-[15px] sm:text-base font-medium transition-colors hover:bg-ink hover:text-canvas"
+                >
+                  {link.label} <span aria-hidden="true">{link.icon}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10 sm:mt-[clamp(3rem,8vh,5rem)] rounded-[14px] border-2 border-dashed border-[var(--dash)] p-6 sm:p-8 grid grid-cols-1 min-[700px]:grid-cols-[minmax(0,1fr)_auto] items-center gap-5 min-[700px]:gap-12">
+            <div>
+              <p className="text-lg font-bold text-ink">Not ready to email yet?</p>
+              <p className="mt-2 max-w-[46ch] text-[15px] sm:text-base leading-[1.65] text-ink-muted">
+                Ask Archit is a chatbot I built. It can tell you about my projects and internships.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenChat}
+              className="hard-edge inline-flex items-center justify-center gap-2.5 h-12 px-5 rounded-full bg-pop text-on-pop font-medium"
             >
-              <Github size={14} />
-              <span>GitHub ↗</span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/archit-jagadeb-/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
-            >
-              <Linkedin size={14} />
-              <span>LinkedIn ↗</span>
-            </a>
-            <a
-              href="https://www.instagram.com/architjagadeb._/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
-            >
-              <Instagram size={14} />
-              <span>Instagram ↗</span>
-            </a>
-            <a
-              href="https://drive.google.com/file/d/1hiaurPUV9jTuqtkydW433p6KH7dF9Jv4/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
-            >
-              <FileText size={14} />
-              <span>Résumé PDF ↓</span>
-            </a>
+              Ask Archit <span aria-hidden="true">→</span>
+            </button>
           </div>
+        </div>
+      </section>
 
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1 text-ink-muted hover:text-ink transition-colors"
-            aria-label="Back to top"
-          >
-            <span>Back to top</span>
-            <ArrowUp size={14} />
+      <footer className="bg-[var(--closer)] border-t-[1.5px] border-[var(--rule)] text-[15px] text-ink-muted">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-8 flex flex-wrap justify-between gap-x-6 gap-y-3">
+          <span>Archit Jagadeb · New Delhi, India</span>
+          <a href="#top" className="hover:text-ink transition-colors">
+            Back to top <span aria-hidden="true">↑</span>
           </a>
+          <span className="basis-full text-[13px]">
+            Design inspired by{' '}
+            <a
+              href="https://www.aahil-khan.xyz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink underline underline-offset-[3px]"
+            >
+              aahil-khan.xyz
+            </a>
+          </span>
         </div>
-
-        {/* Minimal Copyright Subfooter */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-ink-subtle text-center sm:text-left">
-          <span className="max-w-full break-words">&copy; {new Date().getFullYear()} Archit Jagadeb • New Delhi, India</span>
-          <span className="max-w-full break-words">Designed &amp; engineered with React, Vite &amp; Tailwind CSS</span>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   )
 }
