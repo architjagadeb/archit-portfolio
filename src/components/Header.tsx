@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Sun, Moon, Menu, X } from 'lucide-react'
+import { RESUME_URL } from '../data/links'
 
 interface HeaderProps {
   theme: 'dark' | 'light'
@@ -7,9 +8,6 @@ interface HeaderProps {
   /** Project pages show a link back instead of the section menu. */
   isProjectPage?: boolean
 }
-
-const RESUME_URL =
-  'https://drive.google.com/file/d/1hiaurPUV9jTuqtkydW433p6KH7dF9Jv4/view?usp=sharing'
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -81,8 +79,7 @@ export default function Header({ theme, onToggleTheme, isProjectPage = false }: 
 
           <a
             href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            download
             className="hard-edge [--lift:2px] inline-flex items-center h-10 px-4 rounded-full bg-surface text-ink text-[15px] font-medium"
           >
             Résumé<span className="hidden sm:inline">&nbsp;PDF ↓</span>

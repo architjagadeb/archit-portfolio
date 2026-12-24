@@ -23,6 +23,8 @@
   --day-3: #26A641;
   --day-4: #39D353;
   --rule: rgba(255, 255, 255, 0.16);
+  --closer: #2B2C2E;
+  --dash: rgba(240, 243, 246, 0.38);
   --hero-grid: rgba(255, 255, 255, 0.09);
   --hero-glow: rgba(255, 255, 255, 0.05);
   --cursor-glow: rgba(250, 204, 0, 0.22);
@@ -49,6 +51,8 @@ html[data-theme="light"] {
   --day-3: #30A14E;
   --day-4: #216E39;
   --rule: rgba(22, 22, 22, 0.22);
+  --closer: #D8D6D0;
+  --dash: rgba(22, 23, 26, 0.42);
   --hero-grid: rgba(22, 22, 22, 0.13);
   --hero-glow: rgba(255, 255, 255, 0.85);
   --cursor-glow: rgba(250, 204, 0, 0.45);
@@ -136,6 +140,16 @@ a.hard-edge:active,
 button.hard-edge:active {
   transform: translate(var(--lift, 4px), var(--lift, 4px));
   box-shadow: 0 0 0 0 var(--edge);
+}
+
+/* Soft yellow and white glows behind the Contact section. */
+.closer-glow {
+  position: absolute;
+  inset: -20% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 38vw at 8% 18%, color-mix(in srgb, var(--pop) 14%, transparent), transparent 62%),
+    radial-gradient(circle 30vw at 88% 76%, color-mix(in srgb, var(--surface) 55%, transparent), transparent 58%);
 }
 
 /* Framed screenshots. Linked ones lift on hover. */

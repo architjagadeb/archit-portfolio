@@ -32,7 +32,7 @@ function App() {
   })
 
   const [isChatOpen, setIsChatOpen] = useState(false)
-  const [isHeroInView, setIsHeroInView] = useState(true)
+  const [hasChatButtonInView, setHasChatButtonInView] = useState(true)
   useSmoothScroll(isChatOpen)
 
   useEffect(() => {
@@ -40,14 +40,20 @@ function App() {
     localStorage.setItem(THEME_KEY, theme)
   }, [theme])
 
-  // The hero has its own chat button, so the floating one waits until it scrolls away.
+  // The hero and Contact have their own chat buttons, so the floating one hides there.
   useEffect(() => {
-    const hero = document.getElementById('hero')
-    if (!hero) return
-    const observer = new IntersectionObserver(([entry]) =>
-      setIsHeroInView(entry.isIntersecting)
-    )
-    observer.observe(hero)
+    const inView = new Set<Element>()
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target)
+        else inView.delete(entry.target)
+      }
+      setHasChatButtonInView(inView.size > 0)
+    })
+    for (const id of ['hero', 'contact']) {
+      const section = document.getElementById(id)
+      if (section) observer.observe(section)
+    }
     return () => observer.disconnect()
   }, [])
 
@@ -105,11 +111,11 @@ function App() {
       </main>
 
       {/* Editorial Footer */}
-      <ContactSection />
+      <ContactSection onOpenChat={() => setIsChatOpen(true)} />
 
       {/* Persistent Floating Chatbot Entry Point */}
       <FloatingChatButton
-        isOpen={isChatOpen || isHeroInView}
+        isOpen={isChatOpen || hasChatButtonInView}
         onClick={() => setIsChatOpen(true)}
       />
 
