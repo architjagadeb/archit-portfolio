@@ -11,8 +11,13 @@
   --ink-muted: #9AA5B5;
   --ink-subtle: #616D7E;
   --border: rgba(255, 255, 255, 0.1);
-  --accent: #C084FC;
-  --accent-muted: rgba(192, 132, 252, 0.14);
+  --accent: #F2C230;
+  --accent-muted: rgba(250, 204, 0, 0.14);
+  --pop: #FACC00;
+  --edge: #F0F3F6;
+  --hero-grid: rgba(255, 255, 255, 0.09);
+  --hero-glow: rgba(255, 255, 255, 0.05);
+  --cursor-glow: rgba(250, 204, 0, 0.22);
 }
 
 html[data-theme="light"] {
@@ -24,8 +29,13 @@ html[data-theme="light"] {
   --ink-muted: #4B5262;
   --ink-subtle: #7A8496;
   --border: rgba(20, 20, 20, 0.12);
-  --accent: #9333EA;
-  --accent-muted: rgba(147, 51, 234, 0.12);
+  --accent: #7A5900;
+  --accent-muted: rgba(250, 204, 0, 0.24);
+  --pop: #FACC00;
+  --edge: #161616;
+  --hero-grid: rgba(22, 22, 22, 0.13);
+  --hero-glow: rgba(255, 255, 255, 0.85);
+  --cursor-glow: rgba(250, 204, 0, 0.45);
 }
 
 * {
@@ -58,23 +68,57 @@ body {
     linear-gradient(to bottom, var(--canvas-grid) 1px, transparent 1px);
 }
 
-/* Continuously drifting animated landing/hero grid */
+/* Hero backdrop: a wide drifting grid that fades out towards the next section */
 @keyframes gridDrift {
-  0% {
-    background-position: 0px 0px;
-  }
-  100% {
-    background-position: 48px 48px;
+  to {
+    transform: translate3d(88px, 88px, 0);
   }
 }
 
-.animated-grid {
-  background-size: 48px 48px;
-  background-image: 
-    linear-gradient(to right, var(--canvas-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--canvas-grid) 1px, transparent 1px);
-  animation: gridDrift 28s linear infinite;
-  will-change: background-position;
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 97%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 97%);
+}
+
+.hero-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: -88px;
+  background-size: 88px 88px;
+  background-image:
+    linear-gradient(to right, var(--hero-grid) 2px, transparent 2px),
+    linear-gradient(to bottom, var(--hero-grid) 2px, transparent 2px);
+  animation: gridDrift 6s linear infinite;
+}
+
+.hero-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, var(--hero-glow), transparent 45%);
+}
+
+/* Outlined controls with a solid offset edge that presses in */
+.hard-edge {
+  border: 2px solid var(--edge);
+  box-shadow: var(--lift, 4px) var(--lift, 4px) 0 0 var(--edge);
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+a.hard-edge:hover,
+button.hard-edge:hover {
+  transform: translate(1px, 1px);
+  box-shadow: calc(var(--lift, 4px) - 1px) calc(var(--lift, 4px) - 1px) 0 0 var(--edge);
+}
+
+a.hard-edge:active,
+button.hard-edge:active {
+  transform: translate(var(--lift, 4px), var(--lift, 4px));
+  box-shadow: 0 0 0 0 var(--edge);
 }
 
 /* Custom Cursor Desktop Styles — Scoped strictly to landing/hero section */

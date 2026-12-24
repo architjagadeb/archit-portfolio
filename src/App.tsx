@@ -13,21 +13,36 @@ import CustomCursor from './components/CustomCursor'
 
 type ThemeMode = 'dark' | 'light'
 
+// Renamed when light became the default, so an old automatic 'dark' is not reused.
+const THEME_KEY = 'site-theme'
+
 function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme') as ThemeMode | null
+      const saved = localStorage.getItem(THEME_KEY) as ThemeMode | null
       if (saved === 'dark' || saved === 'light') return saved
     }
-    return 'dark'
+    return 'light'
   })
 
   const [isChatOpen, setIsChatOpen] = useState(false)
+  const [isHeroInView, setIsHeroInView] = useState(true)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('theme', theme)
+    localStorage.setItem(THEME_KEY, theme)
   }, [theme])
+
+  // The hero has its own chat button, so the floating one waits until it scrolls away.
+  useEffect(() => {
+    const hero = document.getElementById('hero')
+    if (!hero) return
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsHeroInView(entry.isIntersecting)
+    )
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [])
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
@@ -46,7 +61,7 @@ function App() {
 
       {/* Main Content Sections (with pt-16 offset for fixed navbar) */}
       <main className="pt-16">
-        <HeroSection />
+        <HeroSection onOpenChat={() => setIsChatOpen(true)} />
         <AboutSection />
         <SkillsSection />
         <ExperienceSection />
@@ -59,7 +74,7 @@ function App() {
 
       {/* Persistent Floating Chatbot Entry Point */}
       <FloatingChatButton
-        isOpen={isChatOpen}
+        isOpen={isChatOpen || isHeroInView}
         onClick={() => setIsChatOpen(true)}
       />
 
