@@ -154,30 +154,27 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Soft trailing glow — exactly reuses CSS variable var(--accent) */}
+      {/* Wide glow that trails the pointer. It sits behind the hero content. */}
       <div
         ref={glowRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full"
+        className="fixed top-0 left-0 pointer-events-none z-0 w-[380px] h-[380px] rounded-full"
         style={{
-          width: isHovering ? '52px' : '36px',
-          height: isHovering ? '52px' : '36px',
-          backgroundColor: 'var(--accent)',
-          opacity: isVisible ? (isHovering ? 0.38 : 0.22) : 0,
-          filter: 'blur(10px)',
-          transition: 'width 0.2s ease, height 0.2s ease, opacity 0.2s ease',
+          background: 'radial-gradient(circle, var(--cursor-glow), transparent 68%)',
+          opacity: isVisible ? 1 : 0,
+          transition: 'opacity 0.25s ease',
           willChange: 'transform',
         }}
         aria-hidden="true"
       />
 
-      {/* Immediate small dot cursor — exactly reuses CSS variable var(--accent) */}
+      {/* Pointer dot. The thin ring keeps it visible over dark text. */}
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full"
+        className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full bg-edge"
         style={{
-          width: isHovering ? '10px' : '6px',
-          height: isHovering ? '10px' : '6px',
-          backgroundColor: 'var(--accent)',
+          width: isHovering ? '12px' : '8px',
+          height: isHovering ? '12px' : '8px',
+          boxShadow: '0 0 0 1px var(--canvas-base)',
           opacity: isVisible ? 1 : 0,
           transition: 'width 0.15s ease, height 0.15s ease, opacity 0.15s ease',
           willChange: 'transform',
