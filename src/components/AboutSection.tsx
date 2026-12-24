@@ -26,12 +26,12 @@ export default function AboutSection() {
             </p>
             <div className="mt-7 space-y-[18px] text-base sm:text-[17px] leading-[1.68] text-ink-muted">
               <p>
-                Right now I&apos;m a research intern at IIT Ropar, working on a VR game designed to
-                help people with ADHD practise paying attention.
+                I spent the second half of 2026 as a research intern at IIT Ropar, working on a VR
+                game designed to help people with ADHD practise paying attention.
               </p>
               <p>
-                The rest of the time I&apos;m studying computer science at The Northcap University,
-                or turning football stats into dashboards.
+                Otherwise I&apos;m studying computer science at The NorthCap University, or turning
+                football stats into dashboards.
               </p>
             </div>
           </div>

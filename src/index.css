@@ -15,6 +15,8 @@
   --accent-muted: rgba(250, 204, 0, 0.14);
   --pop: #FACC00;
   --edge: #F0F3F6;
+  --band: #1B1E26;
+  --rule: rgba(255, 255, 255, 0.16);
   --hero-grid: rgba(255, 255, 255, 0.09);
   --hero-glow: rgba(255, 255, 255, 0.05);
   --cursor-glow: rgba(250, 204, 0, 0.22);
@@ -33,6 +35,8 @@ html[data-theme="light"] {
   --accent-muted: rgba(250, 204, 0, 0.24);
   --pop: #FACC00;
   --edge: #161616;
+  --band: #E3E1DB;
+  --rule: rgba(22, 22, 22, 0.22);
   --hero-grid: rgba(22, 22, 22, 0.13);
   --hero-glow: rgba(255, 255, 255, 0.85);
   --cursor-glow: rgba(250, 204, 0, 0.45);
