@@ -283,14 +283,6 @@ a.shot-frame:hover {
   }
 }
 
-/* Metallic editorial heading */
-.hero-heading {
-  background: linear-gradient(180deg, var(--ink) 0%, var(--ink-muted) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 /* Land just under the fixed header */
 section[id],
 footer[id] {

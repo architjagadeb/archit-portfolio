@@ -1,9 +1,25 @@
 import os
+import re
 import logging
 from pathlib import Path
 from pypdf import PdfReader
 
 logger = logging.getLogger("ask_archit.resume")
+
+ABOUT_PATH = Path(__file__).resolve().parent / "data" / "about.md"
+
+# On the résumé, but Archit does not want it on the website.
+LEFT_OUT = re.compile(r",?\s*with a solo-built document management\s+system for Kochi Metro")
+
+
+def load_about() -> str:
+    """Facts that are not on the resume. The chatbot still works without them."""
+    try:
+        return ABOUT_PATH.read_text(encoding="utf-8").strip()
+    except OSError as e:
+        logger.warning("Could not read %s: %s", ABOUT_PATH, e)
+        return ""
+
 
 class ResumeCache:
     """In-memory cache for resume text extracted once at startup."""
@@ -70,7 +86,8 @@ class ResumeCache:
                 page_text = page.extract_text()
                 if page_text:
                     extracted_pages.append(page_text.strip())
-            self._text = "\n\n".join(extracted_pages).strip()
+            resume_text = LEFT_OUT.sub("", "\n\n".join(extracted_pages)).strip()
+            self._text = "\n\n".join(part for part in (resume_text, load_about()) if part)
             self._loaded = bool(self._text)
             self._file_path = str(found_path)
             logger.info("Successfully extracted and cached resume text from %s (%d chars)", found_path, len(self._text))
