@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import AttentionTask from './AttentionTask'
+import PenaltyGame from './PenaltyGame'
 
 interface HeroSectionProps {
   onOpenChat: () => void
@@ -51,9 +51,10 @@ export default function HeroSection({ onOpenChat }: HeroSectionProps) {
         </div>
 
         <div className="w-full max-w-md lg:max-w-none">
-          <AttentionTask />
+          <PenaltyGame />
           <p className="mt-5 text-sm text-ink-muted">
-            A toy version of the idea behind my IIT Ropar research. Not a medical test.
+            The keeper is a small prediction model running in your browser. Nothing you do here is
+            saved.
           </p>
         </div>
       </div>
