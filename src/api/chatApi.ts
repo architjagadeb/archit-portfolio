@@ -25,38 +25,17 @@ export async function sendChatMessage(request: ChatRequest): Promise<ChatRespons
       body: JSON.stringify(request),
     })
 
-    if (!res.ok) {
-      let errorDetail = 'Failed to get an answer from the assistant.'
-      try {
-        const errorJson = await res.json()
-        if (errorJson?.detail) {
-          errorDetail =
-            typeof errorJson.detail === 'string'
-              ? errorJson.detail
-              : JSON.stringify(errorJson.detail)
-        }
-      } catch {
-        errorDetail = `Server error (${res.status} ${res.statusText})`
-      }
-      throw new Error(errorDetail)
+    if (res.status === 429) {
+      throw new Error('That was a lot of questions. Please wait a minute and try again.')
     }
+    if (!res.ok) throw new Error('I could not get an answer just now. Please try again in a moment.')
 
-    const data: ChatResponse = await res.json()
-    return data
+    return (await res.json()) as ChatResponse
   } catch (err: unknown) {
-    if (err instanceof Error) {
-      if (
-        err.message.includes('Failed to fetch') ||
-        err.message.includes('NetworkError') ||
-        err.message.includes('Load failed')
-      ) {
-        throw new Error(
-          'Unable to reach the Ask Archit server. Please ensure the backend is running at ' +
-            baseUrl
-        )
-      }
-      throw err
+    // fetch throws a TypeError when the server cannot be reached at all.
+    if (err instanceof TypeError) {
+      throw new Error('I could not connect. Please check your internet and try again.')
     }
-    throw new Error('An unexpected error occurred while communicating with the assistant.')
+    throw err
   }
 }

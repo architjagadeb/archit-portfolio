@@ -2,6 +2,7 @@ import os
 import sys
 from pathlib import Path
 import unittest.mock as mock
+from datetime import datetime, timezone
 import pytest
 
 # Ensure project root is in sys.path
@@ -103,7 +104,7 @@ def test_chat_required_fallback_response_on_unanswerable_or_injection():
 
     mock_completion = mock.MagicMock()
     mock_choice = mock.MagicMock()
-    mock_choice.message.content = "I don't have enough information to answer that."
+    mock_choice.message.content = FALLBACK_RESPONSE
     mock_completion.choices = [mock_choice]
 
     with mock.patch("backend.main.Groq") as mock_groq_class:
@@ -188,3 +189,60 @@ def test_resume_cache_load_from_file(tmp_path):
     cache = ResumeCache()
     assert cache.load(custom_path=str(pdf_path)) is True
     assert cache.file_path == str(pdf_path.resolve())
+
+
+def fake_groq(*results):
+    """A stand-in for Groq that gives these results in order. Errors are raised."""
+    replies = [
+        r if isinstance(r, Exception)
+        else mock.MagicMock(choices=[mock.MagicMock(message=mock.MagicMock(content=r))])
+        for r in results
+    ]
+    groq_class = mock.MagicMock()
+    groq_class.return_value.chat.completions.create.side_effect = replies
+    return groq_class
+
+
+@pytest.mark.parametrize("first", [RuntimeError("rate limit"), "", None])
+def test_backup_model_answers_when_first_fails(first):
+    resume_cache.set_text("Archit Jagadeb is a CS student.")
+    groq_class = fake_groq(first, "Archit is a CS student.")
+    with mock.patch("backend.main.Groq", groq_class):
+        response = client.post("/api/chat", json={"question": "Who is Archit?"})
+
+    assert response.status_code == 200
+    assert response.json()["answer"] == "Archit is a CS student."
+    calls = groq_class.return_value.chat.completions.create.call_args_list
+    assert [c.kwargs["model"] for c in calls] == ["llama-3.3-70b-versatile", "openai/gpt-oss-20b"]
+
+
+def test_error_when_both_models_fail():
+    resume_cache.set_text("Archit Jagadeb is a CS student.")
+    with mock.patch("backend.main.Groq", fake_groq(RuntimeError("a"), RuntimeError("b"))):
+        response = client.post("/api/chat", json={"question": "Who is Archit?"})
+    assert response.status_code == 502
+
+
+def test_real_facts_are_current():
+    from backend.resume import ResumeCache
+
+    cache = ResumeCache()
+    assert cache.load() is True
+    for fact in ("Data Science", "AI Innovex", "Chai Pe Charcha", "looking for internships"):
+        assert fact in cache.text
+    # Archit does not want these on the website.
+    for left_out in ("Kochi", "Adobe", "ITL Public School"):
+        assert left_out not in cache.text
+    # Groq allows about 8,000 tokens a minute, so the facts have to stay short.
+    assert len(cache.text) < 7000
+
+
+def test_prompt_has_the_date_and_answers_use_plain_characters():
+    resume_cache.set_text("Archit Jagadeb is a CS student.")
+    groq_class = fake_groq("Since September\u202f2025, full\u2011time.")
+    with mock.patch("backend.main.Groq", groq_class):
+        response = client.post("/api/chat", json={"question": "Since when?"})
+
+    assert response.json()["answer"] == "Since September 2025, full-time."
+    messages = groq_class.return_value.chat.completions.create.call_args.kwargs["messages"]
+    assert f"It is now {datetime.now(timezone.utc):%B %Y}" in messages[0]["content"]
