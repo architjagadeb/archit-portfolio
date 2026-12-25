@@ -37,7 +37,8 @@ function projectPages(): Plugin {
           `<meta name="twitter:card" content="summary_large_image" />`,
         ].join('\n    ')
         const html = shell
-          .replace(/\s*<meta name="description"[^>]*>/, '')
+          .replace(/\s*<!-- Link preview.*?-->/s, '')
+          .replace(/\s*<meta (?:name="description"|name="twitter:|property="og:)[^>]*>/g, '')
           .replace(/<title>.*?<\/title>/s, () => head)
         const dir = join(outDir, 'work', project.slug)
         mkdirSync(dir, { recursive: true })
