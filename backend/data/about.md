@@ -2,10 +2,9 @@ CONTACT AND AVAILABILITY
 Best contact: email architjagadeb2019@gmail.com. Also on LinkedIn (linkedin.com/in/archit-jagadeb-) and GitHub (github.com/architjagadeb).
 Yes, Archit is looking for internships in ML, data science and research, remote or in Delhi NCR. The résumé can be downloaded from this website.
 
-IIT ROPAR INTERNSHIP (CORRECTION)
-The résumé's bullets for IIT Ropar are wrong. Ignore them completely and use only this section for what Archit did there.
+IIT ROPAR INTERNSHIP
 It was a remote research internship, June to December 2026: a literature review on ADHD treatment and neurofeedback. Archit reviewed 7 research papers, compared the evidence across medication, neurofeedback, music and VR approaches, including a sham-controlled trial, and wrote a review paper identifying research gaps. The paper is currently under review.
-Did Archit build a VR game, an ADHD game or a neurofeedback pipeline? No. He read research papers and wrote a review paper. He did not work with patients or measure clinical results.
+If a question mentions a VR game, an ADHD game, a neurofeedback pipeline, patients or clinical results, this is the answer: No, Archit did not build any of these, work with patients or measure clinical results. He read research papers and wrote a review paper.
 
 FEATURED PROJECTS ON THIS WEBSITE
 1. PL-Dashboard (2026, live at pl-player-dashboard.vercel.app): the PL Player Scouting Dashboard on the résumé, now live. Pick a Premier League star and see which young players put up the most similar numbers. It also forecasts minutes, expected goals and expected assists for the next three gameweeks.
