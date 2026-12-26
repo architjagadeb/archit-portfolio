@@ -21,13 +21,14 @@ export default function AboutSection() {
 
           <div className="max-w-[600px]">
             <p className="text-[1.35rem] sm:text-[1.8rem] leading-[1.4] font-medium tracking-[-0.01em] text-ink">
-              I like building things that respond to people: a VR game that follows your focus, a
-              bot that emails me my day, and an AI rap battle app.
+              I like building things that respond to people, like a bot that emails me my day and an
+              AI rap battle app.
             </p>
             <div className="mt-7 space-y-[18px] text-base sm:text-[17px] leading-[1.68] text-ink-muted">
               <p>
-                I spent the second half of 2026 as a research intern at IIT Ropar, working on a VR
-                game designed to help people with ADHD practise paying attention.
+                I spent the second half of 2026 as a research intern at IIT Ropar, reviewing the
+                research on ADHD treatment and neurofeedback. I wrote a review paper on the gaps I
+                found, which is currently under review.
               </p>
               <p>
                 Otherwise I&apos;m studying computer science at The NorthCap University, or turning

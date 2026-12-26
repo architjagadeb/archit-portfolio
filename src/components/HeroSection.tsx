@@ -24,7 +24,7 @@ export default function HeroSection({ onOpenChat }: HeroSectionProps) {
 
           <p className="mt-7 max-w-[17em] font-medium text-ink text-[1.4rem] sm:text-4xl xl:text-[2.9rem] leading-[1.12] sm:leading-[1.12] xl:leading-[1.12] tracking-[-0.02em]">
             CS student building AI agents and{' '}
-            <strong className="font-bold">a VR game that adapts to your focus.</strong>
+            <strong className="font-bold">dashboards from football stats.</strong>
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
