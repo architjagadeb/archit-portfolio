@@ -28,22 +28,20 @@ const JOBS: Job[] = [
     year: '2026',
     period: 'Jun – Dec 2026',
     location: 'Remote',
-    lede: 'A VR game that trains attention in people with ADHD, and adjusts itself to how they’re doing.',
+    lede: 'A review of the research on ADHD treatment and neurofeedback, and where the evidence falls short.',
     points: [
       <>
-        Designed attention-training mechanics that adapt their difficulty to{' '}
-        <Strong>real-time behavioural signals</Strong>, such as how quickly someone can hold back a
-        response.
+        Reviewed <Strong>7 research papers</Strong> on ADHD treatment and neurofeedback.
       </>,
       <>
-        Built the <Strong>neurofeedback pipeline</Strong> and game logic with clinical researchers,
-        so the game responds while the player is still playing.
+        Compared the evidence across medication, neurofeedback, music and VR approaches, including a{' '}
+        <Strong>sham-controlled trial</Strong>.
       </>,
       <>
-        Tracked <Strong>symptom improvement</Strong> across repeated patient sessions.
+        Wrote a <Strong>review paper</Strong> identifying research gaps, currently under review.
       </>,
     ],
-    tags: ['Python', 'VR', 'Neurofeedback', 'Cognitive neuroscience'],
+    tags: ['Neurofeedback', 'Cognitive neuroscience'],
   },
   {
     id: 'job-haryana-institute',
